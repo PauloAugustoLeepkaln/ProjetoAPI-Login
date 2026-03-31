@@ -12,7 +12,8 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-export default function TelaInicial() {
+// 1. ADICIONADO: { navigation } nos parâmetros da função
+export default function TelaInicial({ navigation }) {
   const categorias = [
     "Bovinos",
     "Equinos",
@@ -46,9 +47,14 @@ export default function TelaInicial() {
           </Text>
 
           <View style={styles.headerIcons}>
-            <TouchableOpacity style={styles.iconButton}>
+            {/* 2. ADICIONADO: onPress no botão do usuário para navegar para o Login */}
+            <TouchableOpacity 
+              style={styles.iconButton}
+              onPress={() => navigation.navigate("Login")}
+            >
               <Ionicons name="person-outline" size={24} color="#fff" />
             </TouchableOpacity>
+
             <TouchableOpacity style={styles.iconButton}>
               <Ionicons name="cart-outline" size={24} color="#fff" />
               {/* Badge de quantidade no carrinho */}

@@ -7,8 +7,9 @@ import {
   TouchableOpacity,
 } from "react-native";
 
-export default function TelaLogin() {
-      return (
+// 1. ADICIONADO: { navigation } nos parâmetros da função
+export default function TelaLogin({ navigation }) {
+  return (
     <View style={styles.container}>
       <StatusBar style="auto" />
 
@@ -56,10 +57,13 @@ export default function TelaLogin() {
           <Text style={styles.linkText}>Perdeu a senha?</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.backLinkContainer} activeOpacity={0.6}>
-          <Text style={styles.linkText}>
-            ← Voltar para o site
-          </Text>
+        {/* 2. ADICIONADO: navigation.navigate("Inicial") neste botão */}
+        <TouchableOpacity
+          style={styles.backLinkContainer}
+          activeOpacity={0.6}
+          onPress={() => navigation.navigate("Inicial")} // <--- O redirecionamento aqui!
+        >
+          <Text style={styles.linkText}>← Voltar para o site</Text>
         </TouchableOpacity>
       </View>
     </View>
